@@ -66,7 +66,8 @@ hazelcast提供了丰富的功能：
 
 - 弹性主内存: 每一个节点RAM内存到集群中
 
-基于内存的数据网络经常被用于缓存数据库的数据，来提高应用程序的性能，现在市面上比较出名的No-Sql数据库当属[memcache](https://memcached.org/)和[redis](https://redis.io/)。memcache支持k/v数据结构，数据保存在内存中，每一个节点都是相互不可知，需要客户端来做负载均衡。redis支持k/v、set、list、zset、hash等数据结构，并且支持数据的持久保存，可以搭建集群架构。而hazelcast相对memcache和redis来说，提供了许多他们没有的功能，如分布式锁、分布式队列、分布式主题、分布式闭锁、分布式map等众多分布式工具类，方便在分布式环境下进行数据的操作。
+基于内存的数据网络经常被用于缓存数据库的数据，来提高应用程序的性能，现在市面上比较出名的No-Sql数据库当属[memcache](https://memcached.org/)和[redis](https://redis.io/)。memcache支持k/v数据结构，数据保存在内存中，每一个节点都是相互不可知，需要客户端来做负载均衡。redis支持k/v、set、list、zset、hash等数据结构，并且支持数据的持久保存，可以搭建集群架构。而hazelcast相对memcache和redis来说，提供了许多他们没有的功能，如分布式锁、分布式队列、分布式主题、分布式闭锁、分布式map等众多分布式工具类，方便在分布式环境下进行数据的操作。  
+hazelcast没有主节点和从节点之分，所有的节点都是平等的，所依当一个节点宕机之后，不会影响到应用程序。集群中的节点会备份各自节点部分的数据，当一个节点宕机之后，其他的节点会重新分区，恢复宕机节点数据。
 
 ## hazelcast怎么使用
 1. 首先将hazelcast的dependency复制到项目pom.xml文件中，如果非maven项目，可以下载这两个jar复制到lib包即可，hazelcast没有依赖其他的jar包，使用非常方便。
